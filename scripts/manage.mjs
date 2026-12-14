@@ -80,10 +80,14 @@ for (const project of projects) {
 for (const zh of [false, true]) {
   const file = zh ? 'README.zh-CN.md' : 'README.md'
   const text = await readFile(file, 'utf8')
+  if (!/<!-- catalog -->[\s\S]*?<!-- end -->/.test(text)) {
+    throw Error(`Missing catalog markers in ${file}`)
+  }
+  const header = zh ? '| 技能 | 使用场景 | 参考版本 |' : '| Skill | Use case | Source version |'
   const rows = skills.map(({ name, metadata }) => {
     const title = metadata[zh ? 'display-name-zh' : 'display-name']
     return `| [${name}](skills/${name}/SKILL.md) | ${title} | [${metadata.version}](${metadata.source}) |`
   })
-  await output(file, text.replace(/<!-- catalog -->[\s\S]*?<!-- end -->/,
-    ['<!-- catalog -->', ...rows, '<!-- end -->'].join('\n')))
+  const block = ['<!-- catalog -->', '', header, '| --- | --- | --- |', ...rows, '', '<!-- end -->'].join('\n')
+  await output(file, text.replace(/<!-- catalog -->[\s\S]*?<!-- end -->/, block))
 }

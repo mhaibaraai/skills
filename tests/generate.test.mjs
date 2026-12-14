@@ -27,6 +27,19 @@ test('each clean docs checkout gets only its pinned pages, including nested refe
     execFileSync(process.execPath, ['scripts/manage.mjs', cmd], { cwd: root, timeout: 10000 })
   }
   const skills = await catalog()
+  for (const [file, header] of [
+    ['README.md', '| Skill | Use case | Source version |'],
+    ['README.zh-CN.md', '| 技能 | 使用场景 | 参考版本 |']
+  ]) {
+    const readme = await readFile(join(root, file), 'utf8')
+    const match = readme.match(/<!-- catalog -->\n\n([\s\S]*?)\n\n<!-- end -->/)
+    assert.ok(match, `${file} catalog table must be surrounded by blank lines inside markers`)
+    const lines = match[1].split('\n')
+    assert.equal(lines[0], header)
+    assert.equal(lines[1], '| --- | --- | --- |')
+    assert.equal(lines.length, skills.length + 2)
+    assert.equal(readme.split(header).length - 1, 1, `${file} must not duplicate the catalog header outside markers`)
+  }
   for (const { repo, names } of projects) {
     const docs = join(tmp, repo, 'docs')
     const loader = await import(pathToFileURL(join(docs, 'prepare-skills.mjs')).href)
