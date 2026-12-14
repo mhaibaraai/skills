@@ -7,7 +7,7 @@ metadata:
   author: mhaibaraai
   package: "@movk/nuxt-docs"
   version: "3.0.9"
-  source: https://github.com/mhaibaraai/movk-nuxt-docs/tree/446d948bd3ee4649ecbf471137507cdf9366a218
+  source: https://github.com/mhaibaraai/movk-nuxt-docs/tree/9bb664fde68df86fd1b69714568a149c6b0a45f7
 ---
 
 # Review documentation

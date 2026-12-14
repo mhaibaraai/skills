@@ -7,7 +7,7 @@ metadata:
   author: mhaibaraai
   package: "@movk/sigma"
   version: "0.3.1"
-  source: https://github.com/mhaibaraai/movk-sigmajs/tree/161572e3d713ab38d95d60274c206b96d31385e7
+  source: https://github.com/mhaibaraai/movk-sigmajs/tree/5f3c835c2e4191d6c475557197a801d50accb711
 ---
 
 # Movk Sigma

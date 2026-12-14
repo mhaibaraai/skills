@@ -7,7 +7,7 @@ metadata:
   author: mhaibaraai
   package: "@movk/maplibre"
   version: "1.3.3"
-  source: https://github.com/mhaibaraai/movk-maplibre/tree/7a428c72e89369038b23f73abeb03712d8a34eb8
+  source: https://github.com/mhaibaraai/movk-maplibre/tree/513cb8bc73f935e5c6f310deb8f7460cbf5d1ff7
 ---
 
 # Movk MapLibre

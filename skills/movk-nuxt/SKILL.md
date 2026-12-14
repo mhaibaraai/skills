@@ -7,7 +7,7 @@ metadata:
   author: mhaibaraai
   package: "@movk/nuxt"
   version: "2.0.0-beta.3"
-  source: https://github.com/mhaibaraai/movk-nuxt/tree/bc08e66347ce806c109ae34541f2fdfe5a4f5910
+  source: https://github.com/mhaibaraai/movk-nuxt/tree/07e891da60ab7e40c34aba4d6f9d4edbc7f95a2f
 ---
 
 # Movk Nuxt

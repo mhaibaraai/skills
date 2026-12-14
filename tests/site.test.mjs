@@ -27,3 +27,37 @@ test('remote downloads preserve non-ASCII content and request the locked blob', 
   })
   assert.deepEqual(result, bytes)
 })
+
+test('clean builds can download verified files when the blob API returns 403', async () => {
+  const bytes = Buffer.from('技能')
+  const path = 'movk-core/SKILL.md'
+  const local = new URL('./absent', import.meta.url)
+  const result = await loadPage(local, blobId(bytes), async (url, options) => {
+    assert.ok(options?.signal)
+    return url === 'https://raw.githubusercontent.com/mhaibaraai/skills/main/skills/' + path
+      ? new Response(bytes)
+      : new Response(null, { status: 403 })
+  }, path)
+  assert.deepEqual(result, bytes)
+})
+
+test('newer raw files cannot override locked pages', async () => {
+  const bytes = Buffer.from('locked')
+  const result = await loadPage(new URL('./absent', import.meta.url), blobId(bytes), async url =>
+    new Response(String(url).includes('/git/blobs/') ? bytes : 'new'), 'movk-core/SKILL.md')
+  assert.deepEqual(result, bytes)
+})
+
+test('fallback blob API request sends bearer token when provided', async () => {
+  const bytes = Buffer.from('auth-locked')
+  let authHeader = ''
+  const result = await loadPage(new URL('./absent', import.meta.url), blobId(bytes), async (url, options) => {
+    if (String(url).includes('/git/blobs/')) {
+      authHeader = /** @type {Record<string, string>} */ (options?.headers)?.Authorization || ''
+      return new Response(bytes)
+    }
+    return new Response('newer')
+  }, 'movk-core/SKILL.md', 'test-token')
+  assert.deepEqual(result, bytes)
+  assert.equal(authHeader, 'Bearer test-token')
+})

@@ -7,7 +7,7 @@ metadata:
   author: mhaibaraai
   package: "@movk/core"
   version: "1.5.0"
-  source: https://github.com/mhaibaraai/movk-core/tree/855f233ad290156b95b16843baaa6aee0d4e54bc
+  source: https://github.com/mhaibaraai/movk-core/tree/82acad4f15bc77c7d9adef7862d6ff1461e671f0
 ---
 
 # Movk Core

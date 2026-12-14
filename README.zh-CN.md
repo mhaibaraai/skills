@@ -12,12 +12,12 @@ npx skills add mhaibaraai/skills --skill movk-nuxt
 | 技能 | 使用场景 | 参考版本 |
 | --- | --- | --- |
 <!-- catalog -->
-| [movk-core](skills/movk-core/SKILL.md) | Movk Core · 工具函数与 Vue 组合式函数 | [1.5.0](https://github.com/mhaibaraai/movk-core/tree/855f233ad290156b95b16843baaa6aee0d4e54bc) |
-| [movk-maplibre](skills/movk-maplibre/SKILL.md) | Movk MapLibre · 交互地图与图层 | [1.3.3](https://github.com/mhaibaraai/movk-maplibre/tree/7a428c72e89369038b23f73abeb03712d8a34eb8) |
-| [movk-nuxt](skills/movk-nuxt/SKILL.md) | Movk Nuxt · 表单、数据表格与接口集成 | [2.0.0-beta.3](https://github.com/mhaibaraai/movk-nuxt/tree/bc08e66347ce806c109ae34541f2fdfe5a4f5910) |
-| [movk-nuxt-docs](skills/movk-nuxt-docs/SKILL.md) | Movk Nuxt Docs · 站点搭建与内容编写 | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/446d948bd3ee4649ecbf471137507cdf9366a218) |
-| [movk-review-docs](skills/movk-review-docs/SKILL.md) | Movk Nuxt Docs · 文档质量审查 | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/446d948bd3ee4649ecbf471137507cdf9366a218) |
-| [movk-sigma](skills/movk-sigma/SKILL.md) | Movk Sigma · 知识图谱与布局 | [0.3.1](https://github.com/mhaibaraai/movk-sigmajs/tree/161572e3d713ab38d95d60274c206b96d31385e7) |
+| [movk-core](skills/movk-core/SKILL.md) | Movk Core · 工具函数与 Vue 组合式函数 | [1.5.0](https://github.com/mhaibaraai/movk-core/tree/82acad4f15bc77c7d9adef7862d6ff1461e671f0) |
+| [movk-maplibre](skills/movk-maplibre/SKILL.md) | Movk MapLibre · 交互地图与图层 | [1.3.3](https://github.com/mhaibaraai/movk-maplibre/tree/513cb8bc73f935e5c6f310deb8f7460cbf5d1ff7) |
+| [movk-nuxt](skills/movk-nuxt/SKILL.md) | Movk Nuxt · 表单、数据表格与接口集成 | [2.0.0-beta.3](https://github.com/mhaibaraai/movk-nuxt/tree/07e891da60ab7e40c34aba4d6f9d4edbc7f95a2f) |
+| [movk-nuxt-docs](skills/movk-nuxt-docs/SKILL.md) | Movk Nuxt Docs · 站点搭建与内容编写 | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/9bb664fde68df86fd1b69714568a149c6b0a45f7) |
+| [movk-review-docs](skills/movk-review-docs/SKILL.md) | Movk Nuxt Docs · 文档质量审查 | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/9bb664fde68df86fd1b69714568a149c6b0a45f7) |
+| [movk-sigma](skills/movk-sigma/SKILL.md) | Movk Sigma · 知识图谱与布局 | [0.3.1](https://github.com/mhaibaraai/movk-sigmajs/tree/5f3c835c2e4191d6c475557197a801d50accb711) |
 <!-- end -->
 
 原有的 `create-docs` 和 `review-docs` 已分别更名为 `movk-nuxt-docs` 和 `movk-review-docs`。重新安装时请同步调整显式引用。
