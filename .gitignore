@@ -1,32 +1,10 @@
-# Dependencies
-node_modules
-
-# Logs
-*.log*
-
-# Temp directories
-.temp
-.tmp
-.cache
-.plans
-
-# Build output
-dist
-
-# Nuxt
-.nuxt
-.output
-.data
-.vercel
-.vercel_build_output
-
-# Env
-.env
-
-# Python
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# OSX
+node_modules/
+sources/
+coverage/
 .DS_Store
+*.log
+.env*
+
+.nuxt/
+.output/
+dist/

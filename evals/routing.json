@@ -1,0 +1,22 @@
+[
+  { "id": "core-tree", "prompt": "@movk/core 的 Tree.fromList 遇到父 ID 为数字 0 的节点会怎样？", "expected": ["movk-core"] },
+  { "id": "core-path", "prompt": "Will setPath from @movk/core mutate nested records after a shallow copy?", "expected": ["movk-core"] },
+  { "id": "nuxt-table", "prompt": "MSearchForm 的提交事件怎么让 MDataTable 切回第一页？", "expected": ["movk-nuxt"] },
+  { "id": "nuxt-stream", "prompt": "Why doesn't creating a useApiStream iterator in @movk/nuxt start a request?", "expected": ["movk-nuxt"] },
+  { "id": "map-camera", "prompt": "在侧栏用 useMaplibre 操作另一个组件里的地图，为什么刚挂载时拿不到实例？", "expected": ["movk-maplibre"] },
+  { "id": "map-style", "prompt": "My MaplibreLayer disappears after changing the basemap style in @movk/maplibre.", "expected": ["movk-maplibre"] },
+  { "id": "sigma-panel", "prompt": "如何在 SigmaGraph 外部读取选定知识图谱的状态？", "expected": ["movk-sigma"] },
+  { "id": "sigma-vite", "prompt": "Set up @movk/sigma/vue in a plain Vite application and add a minimap.", "expected": ["movk-sigma"] },
+  { "id": "docs-setup", "prompt": "给现有 Nuxt 应用接入 @movk/nuxt-docs 并配置中英文导航。", "expected": ["movk-nuxt-docs"] },
+  { "id": "docs-config", "prompt": "Enable componentDocs examples and Mermaid on our Movk Nuxt Docs site.", "expected": ["movk-nuxt-docs"] },
+  { "id": "review-links", "prompt": "只审查 Movk Nuxt Docs 的失效链接、重复标题和翻译缺漏，列出证据。", "expected": ["movk-review-docs"] },
+  { "id": "review-routes", "prompt": "Audit a Nuxt Content site for invalid MDC and broken redirects. No edits.", "expected": ["movk-review-docs"] },
+  { "id": "plain-ui", "prompt": "只使用 @nuxt/ui 的 UForm 和 UInput 写登录表单，项目没有 Movk。", "expected": [] },
+  { "id": "plain-map", "prompt": "Use raw maplibre-gl in a React project, with no Vue wrappers.", "expected": [] },
+  { "id": "plain-graph", "prompt": "写一条 Neo4j 查询语句找出两个人之间的最短路径。", "expected": [] },
+  { "id": "plain-docs", "prompt": "Write a short changelog for a Python package.", "expected": [] },
+  { "id": "map-table", "prompt": "点 MDataTable 的一行，让 @movk/maplibre 的地图飞到该记录的位置。", "expected": ["movk-nuxt", "movk-maplibre"] },
+  { "id": "core-table", "prompt": "Use @movk/core Tree.fromList and render its nested rows in MDataTable.", "expected": ["movk-core", "movk-nuxt"] },
+  { "id": "docs-review", "prompt": "用 Movk Nuxt Docs 新建组件文档站，然后审查文档的路由和 SEO。", "expected": ["movk-nuxt-docs", "movk-review-docs"] },
+  { "id": "sigma-table", "prompt": "Use a Movk Nuxt MDataTable selection to focus a SigmaGraph node from a sibling panel.", "expected": ["movk-nuxt", "movk-sigma"] }
+]

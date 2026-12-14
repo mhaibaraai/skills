@@ -1,71 +1,38 @@
-# movk-skills
+# Movk Skills
 
-Agent Skills 库与业务 MCP 服务。同一份技能通过两条通道对外：MCP 端点供智能体按需调用，`/.well-known/skills/` 供 Agent Skills 客户端直接安装。业务 MCP 按子前缀隔离在各自的端点上。
+[简体中文](README.zh-CN.md)
 
-## 端点
+Install from the collection or select one skill. Check the target project's dependency versions before applying examples.
 
-| 路径 | 说明 |
-| --- | --- |
-| `/mcp` | 技能库 MCP 端点，公开。工具 `list-skills` / `get-skill` / `read-skill-file`，提示词 `use-skill`，每个技能的 SKILL.md 另注册为一条资源 |
-| `/mcp/<业务名>` | 业务 MCP 端点，各自鉴权。当前只有示例端点 `/mcp/demo` |
-| `/.well-known/skills/index.json` | Agent Skills 发现清单 |
-| `/.well-known/skills/<技能名>/<文件路径>` | 技能文件原文 |
-
-## 接入
-
-作为 Agent Skills 安装（Claude Code、Cursor 等）：
-
-```bash
-npx skills add https://skills.mhaibaraai.cn
+```sh
+npx skills add mhaibaraai/skills
+npx skills add mhaibaraai/skills --skill movk-nuxt
 ```
 
-作为 MCP Server 接入，写进 `.mcp.json`：
+| Skill | Use case | Source version |
+| --- | --- | --- |
+<!-- catalog -->
+| [movk-core](skills/movk-core/SKILL.md) | Movk Core · TypeScript utilities and Vue composables | [1.5.0](https://github.com/mhaibaraai/movk-core/tree/855f233ad290156b95b16843baaa6aee0d4e54bc) |
+| [movk-maplibre](skills/movk-maplibre/SKILL.md) | Movk MapLibre · Interactive maps and layers | [1.3.3](https://github.com/mhaibaraai/movk-maplibre/tree/7a428c72e89369038b23f73abeb03712d8a34eb8) |
+| [movk-nuxt](skills/movk-nuxt/SKILL.md) | Movk Nuxt · Forms, tables and API integration | [2.0.0-beta.3](https://github.com/mhaibaraai/movk-nuxt/tree/bc08e66347ce806c109ae34541f2fdfe5a4f5910) |
+| [movk-nuxt-docs](skills/movk-nuxt-docs/SKILL.md) | Movk Nuxt Docs · Site setup and authoring | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/446d948bd3ee4649ecbf471137507cdf9366a218) |
+| [movk-review-docs](skills/movk-review-docs/SKILL.md) | Movk Nuxt Docs · Documentation audit | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/446d948bd3ee4649ecbf471137507cdf9366a218) |
+| [movk-sigma](skills/movk-sigma/SKILL.md) | Movk Sigma · Graph visualization and layouts | [0.3.1](https://github.com/mhaibaraai/movk-sigmajs/tree/161572e3d713ab38d95d60274c206b96d31385e7) |
+<!-- end -->
 
-```json
-{
-  "mcpServers": {
-    "movk-skills": {
-      "type": "http",
-      "url": "https://skills.mhaibaraai.cn/mcp"
-    }
-  }
-}
-```
+The documentation workflows formerly named `create-docs` and `review-docs` are now `movk-nuxt-docs` and `movk-review-docs`. Update explicit references when reinstalling.
 
-业务端点需要额外带 token：
+## Maintain the collection
 
-```json
-{
-  "mcpServers": {
-    "movk-demo": {
-      "type": "http",
-      "url": "https://skills.mhaibaraai.cn/mcp/demo",
-      "headers": { "Authorization": "Bearer <token>" }
-    }
-  }
-}
-```
+Use Node 22.18+ and the pinned pnpm version. Run `pnpm install --frozen-lockfile`.
+Edit only `skills/<name>/`. Check out the relevant docs repositories beside this repository before running `pnpm generate`. It refreshes the tables and each adjacent site's pinned file list and loader. Review the diffs in both repositories. Run `pnpm lint`, `pnpm typecheck` and `pnpm test`.
 
-## 技能列表
+`pnpm sync` checks out the exact source revisions in `sources/`. After syncing, `pnpm drift` compares public upstream HEADs against those revisions and reports relevant changes. Review those changes before updating examples, version metadata and `sources.lock.json` together.
 
-| 技能 | 说明 |
-| --- | --- |
-| [web-fetch](skills/web-fetch/SKILL.md) | 通用网页抓取与检索基座。两层引擎（http / browser）按需自动降级抓取 HTML/PDF 正文，sitemap 枚举与 360 搜索零 API Key 发现候选 URL。供不提供内置 WebSearch/WebFetch 的部署环境使用，也可被其他技能作为抓取底座调用。 |
-| [policy-interpretation](skills/policy-interpretation/SKILL.md) | 政策法规解读助手。检索国务院政策文件库与发改委、工信部、应急管理部等八个部委的官网列表页，抓取政策原文（含 PDF 附件），从政策层级、核心条款、适用范围、时间节点、处罚条款、企业影响六个维度解读，输出深度解读 / 要点速览 / 多政策对比三类报告。零 API Key，依赖 web-fetch 基座。 |
-| [petrochem-report-insights](skills/petrochem-report-insights/SKILL.md) | 石化行业研报洞察助手。检索中石化、中石油、中海油、埃克森美孚、壳牌、IEA、OPEC 等 14 家企业/机构的公开报告，从核心数据、关键结论、市场趋势、投资动态、风险、产业链影响六维度分析，输出深度分析 / 动态速览 / 多机构对比三类报告。依赖 web-fetch 基座。 |
-| [file-extract](skills/file-extract/SKILL.md) | 通用文件解包与抽取基座。给 URL 或本地路径，返回压缩包内全部材料的结构化文本：zip 递归解压（修复中文文件名乱码）、PDF / docx 抽文本，图片与扫描件本机联网时走 rapidocr、离线时交回平台识别。脚本零第三方依赖，离线环境直接可跑。 |
-| [contract-review](skills/contract-review/SKILL.md) | 合同辅助审查。解析「合同 + 签约依据」压缩包，逐条对照公司标准合同模板，输出覆盖基础文本问题、条款缺失、依据一致性、风险提示的 Markdown 审查报告。依赖 file-extract 基座，四类标准合同模板随技能包分发。 |
+Sites reuse matching local files or download the exact Git blobs from the public repository. Publish this repository first. A missing or mismatched file fails the build. Generated site caches are ignored by Git.
 
-## 开发
+## Verify changes
 
-```bash
-pnpm install       # 安装依赖（postinstall 自动 nuxt prepare）
-pnpm dev           # 开发服务器 http://localhost:3000
-pnpm build         # 生产构建
-pnpm preview       # 预览生产构建
-pnpm lint          # ESLint 检查
-pnpm typecheck     # 类型检查
-pnpm pack:skills   # 打包技能 zip 到 dist/skills/（仅离线上传场景需要）
-```
-
-新增或修改技能、新开业务 MCP 前先读 [AGENTS.md](AGENTS.md)。
+- `pnpm inventory` regenerates the source indexes from adjacent projects or locked snapshots. Review the API diff and update task guidance before `pnpm generate`. The index includes direct props, models and Core tree signatures. Check inherited props and overloads against installed types.
+- `pnpm examples` checks bilingual tree examples and complete Vue examples against adjacent projects with installed dependencies and prepared docs types. Template fragments need their surrounding application state.
+- `pnpm eval` emits the skill descriptions and prompts without answers. Give the model one prompt at a time with only the catalog. Collect selections in a JSON object keyed by case ID, using arrays of skill names or an empty array. `pnpm eval answers.json` compares exact sets and lists extra and missed skills. Keep model and sampling settings fixed when comparing revisions. No prompts are sent automatically.

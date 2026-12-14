@@ -1,0 +1,27 @@
+{
+  "movk-core": {
+    "version": "1.5.0",
+    "commit": "855f233ad290156b95b16843baaa6aee0d4e54bc",
+    "package": "@movk/core"
+  },
+  "movk-maplibre": {
+    "version": "1.3.3",
+    "commit": "7a428c72e89369038b23f73abeb03712d8a34eb8",
+    "package": "@movk/maplibre"
+  },
+  "movk-nuxt": {
+    "version": "2.0.0-beta.3",
+    "commit": "bc08e66347ce806c109ae34541f2fdfe5a4f5910",
+    "package": "@movk/nuxt"
+  },
+  "movk-nuxt-docs": {
+    "version": "3.0.9",
+    "commit": "446d948bd3ee4649ecbf471137507cdf9366a218",
+    "package": "@movk/nuxt-docs"
+  },
+  "movk-sigmajs": {
+    "version": "0.3.1",
+    "commit": "161572e3d713ab38d95d60274c206b96d31385e7",
+    "package": "@movk/sigma"
+  }
+}

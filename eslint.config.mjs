@@ -1,4 +1,4 @@
-// @ts-check
-import withNuxt from './.nuxt/eslint.config.mjs'
-
-export default withNuxt()
+export default [
+  { ignores: ['sources/**', '.nuxt/**', '.output/**', 'dist/**'] },
+  { rules: { 'no-unused-vars': 'error', 'no-unreachable': 'error', 'no-dupe-keys': 'error', 'no-constant-condition': 'error' } }
+]

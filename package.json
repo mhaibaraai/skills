@@ -1,37 +1,25 @@
 {
-  "name": "movk-skills",
-  "type": "module",
-  "version": "0.1.0",
+  "name": "skills",
   "private": true,
-  "description": "Agent Skills 库与业务 MCP 服务",
+  "type": "module",
   "packageManager": "pnpm@11.22.0",
-  "engines": {
-    "node": "^20.19.0 || >=22.12.0"
-  },
+  "engines": { "node": ">=22.18.0" },
   "scripts": {
-    "dev": "nuxt dev",
-    "build": "nuxt build",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare",
-    "pack:skills": "node scripts/pack-skills.mjs",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "typecheck": "nuxt typecheck"
-  },
-  "dependencies": {
-    "@nuxt/kit": "^4.5.2",
-    "@nuxtjs/mcp-toolkit": "^0.19.0",
-    "@vercel/analytics": "^2.0.1",
-    "fflate": "^0.8.3",
-    "nuxt": "^4.5.2",
-    "yaml": "^2.9.0",
-    "zod": "^4.4.3"
+    "lint": "eslint . && node scripts/manage.mjs check",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "examples": "node scripts/examples.mjs",
+    "eval": "node scripts/eval.mjs",
+    "inventory": "node scripts/inventory.mjs",
+    "sync": "node scripts/manage.mjs sync",
+    "drift": "node scripts/manage.mjs drift",
+    "generate": "node scripts/manage.mjs generate"
   },
   "devDependencies": {
-    "@nuxt/eslint": "^1.17.0",
     "@types/node": "^26.2.0",
     "eslint": "^10.8.1",
     "typescript": "^6.0.3",
-    "vue-tsc": "^3.3.10"
+    "yaml": "^2.9.0",
+    "zod": "^4.4.3"
   }
 }
