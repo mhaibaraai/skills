@@ -23,6 +23,8 @@ export default defineNuxtConfig({
 
 The default response settings validate `code` against `[200, 0]` and unwrap `data`. Match the fetch generic to the body returned after this processing. For an endpoint returning bare objects or arrays, disable both `businessCheck` and `unwrap` as above. Request-level options override endpoint settings.
 
+Ordinary requests default to `timeout: 15000` (streams and progress uploads keep separate timeouts) and `retry: false` (including GET); override globally under `movk.api`, per endpoint, or per request. Setting `debug: true` logs only field names, omitted contract fields, endpoint, HTTP status, and elapsed time without printing headers, URLs, values, or response bodies.
+
 Use `movk.api.auth` or a per-endpoint `auth` config for authentication. Set `enabled: true` and `sessionTokenPath` for session-backed tokens. Keep service credentials server-side and call through a server route when a browser would otherwise need the secret.
 
 ## Choose a request API
@@ -48,9 +50,11 @@ async function saveProfile(profile: Profile) {
 }
 ```
 
-With the default base URL `/api`, use paths such as `/profile`. To switch clients, use `{ endpoint: 'directory' }` on the fetch composable or `$api.use('directory')` for an imperative request. With `transform`, supply `useApiFetch<Raw, Result>()` and make `Raw` match the body the transform receives.
+With the default base URL `/api`, use paths such as `/profile`. To switch clients, use `{ endpoint: 'directory' }` on the fetch composable or `$api.use('directory')` for an imperative request. With `transform`, supply `useApiFetch<Raw, Result>()` and make `Raw` match the body the transform receives. Supply an explicit `key` only when sharing data across callers; otherwise Nuxt generates the key and Movk adds the endpoint, `businessCheck`, `unwrap`, and `toast` policy.
 
-Render pending and error states for page requests. For normalized API errors, use `error.data?.kind` (`business`, `http`, `network`, `timeout`, or `aborted`) and `error.data?.code` where available. Use `toast: false` when the request is handled inline. Configure shared notifications under `movk.api.toast`, and use `movk:api:unauthorized` when the application needs custom 401 handling.
+Pass `contract: { query, body }` (synchronous parsers such as Zod schemas) to `$api` or `useApiFetch` to validate and normalize inputs before transport; a thrown error blocks the request, and `contract.query` requires a URL path without an inline query string. In tests, import `compareApiFields` from `@movk/nuxt/api-contract` to compare top-level field names and input requirements against a resolved OpenAPI parameter list or JSON object schema.
+
+Render pending and error states for page requests. For normalized API errors, inspect `error.status` along with `error.data?.kind` (`business`, `http`, `network`, `timeout`, or `aborted`), `error.data?.httpStatus`, `error.data?.businessCode`, `error.data?.code`, `error.data?.requestId` (from `X-Request-Id`), and `error.data?.response`. Remember that a business rejection over HTTP 200 may normalize `error.status` to `500`, and an explicit per-request `timeout` on `useApiFetch` delegates cancellation to Nuxt where `error.data?.kind` may be absent. Use `toast: false` when the request is handled inline. Configure shared notifications under `movk.api.toast`, and use `movk:api:unauthorized` when the application needs custom 401 handling.
 
 ## Track file transfers
 
