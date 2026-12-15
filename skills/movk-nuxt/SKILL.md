@@ -22,7 +22,7 @@ Use this skill for applications consuming `@movk/nuxt`. Check the installed vers
 | --- | --- |
 | Build a schema-driven editor or search form, register a field control, load dependent options, or handle validation | [AutoForm and SearchForm](references/auto-form.md) |
 | Configure columns, row actions, tree rows, pagination, infinite scrolling, or CSV export | [DataTable](references/data-table.md) |
-| Fetch from configured endpoints, handle auth or business errors, track transfers, or adapt an SSE gateway to AI SDK chat | [Nuxt API integration](references/api.md) |
+| Fetch from configured endpoints, validate request contracts, diagnose auth or business errors, track transfers, or adapt an SSE gateway to AI SDK chat | [Nuxt API integration](references/api.md) |
 | Pick a calendar, tree, message box, or theme picker | [Components](references/components.md) |
 | Format dates, open a confirmation dialog, change the theme, or extend locale messages | [Composables](references/composables.md) |
 

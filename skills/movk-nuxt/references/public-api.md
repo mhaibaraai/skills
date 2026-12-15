@@ -30,3 +30,7 @@ Direct declarations only. Check installed types for inherited or computed props.
 ## @movk/nuxt/ai
 
 `MovkChatTransportOptions`, `UIChunkData`, `UIChunkSelection`, `UIChunkSelector`, `createChatTransport`, `createUIMessageLifecycle`
+
+## @movk/nuxt/api-contract
+
+`compareApiFields`

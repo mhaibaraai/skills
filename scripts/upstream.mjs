@@ -52,9 +52,13 @@ function exportsOf(file) {
 
 /** @param {string} dir */
 function composables(dir) {
-  return files(dir, '.ts').flatMap(file => parse(`${dir}/${file}`).statements.filter(ts.isFunctionDeclaration)
-    .filter(f => f.body && f.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword))
-    .map(f => f.name?.text ?? '').filter(n => /^(use|define)[A-Z]/.test(n))).sort()
+  return files(dir, '.ts').flatMap(file => parse(`${dir}/${file}`).statements.flatMap((stmt) => {
+    if (ts.isFunctionDeclaration(stmt) && stmt.body && stmt.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword))
+      return stmt.name ? [stmt.name.text] : []
+    if (ts.isVariableStatement(stmt) && stmt.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword))
+      return stmt.declarationList.declarations.flatMap(d => ts.isIdentifier(d.name) ? [d.name.text] : [])
+    return []
+  }).filter(n => /^(use|define)[A-Z]/.test(n))).sort()
 }
 
 /** @param {string} runtime @param {string} prefix */
@@ -132,7 +136,10 @@ export function inventory(repo) {
     'Composable entry points': composables(`${runtime}/composables`),
     'Named module exports including types': exportsOf(`${root}/src/module.ts`)
   }
-  if (repo === 'movk-nuxt') groups['@movk/nuxt/ai'] = exportsOf(`${runtime}/domains/ai/index.ts`)
+  if (repo === 'movk-nuxt') {
+    groups['@movk/nuxt/ai'] = exportsOf(`${runtime}/domains/ai/index.ts`)
+    groups['@movk/nuxt/api-contract'] = exportsOf(`${runtime}/domains/api/compare-fields.ts`)
+  }
   if (repo === 'movk-sigmajs') groups['@movk/sigma/vue'] = exportsOf(`${runtime}/index.ts`)
   return groups
 }
