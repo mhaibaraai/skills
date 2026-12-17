@@ -10,8 +10,8 @@
     "package": "@movk/maplibre"
   },
   "movk-nuxt": {
-    "version": "2.0.0-beta.3",
-    "commit": "07e891da60ab7e40c34aba4d6f9d4edbc7f95a2f",
+    "version": "2.0.0-beta.4",
+    "commit": "bc93765129aa2d97aa9eff909f43813c0789c27d",
     "package": "@movk/nuxt"
   },
   "movk-nuxt-docs": {
