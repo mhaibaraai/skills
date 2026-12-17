@@ -15,7 +15,7 @@ npx skills add mhaibaraai/skills --skill movk-nuxt
 | --- | --- | --- |
 | [movk-core](skills/movk-core/SKILL.md) | Movk Core · 工具函数与 Vue 组合式函数 | [1.5.0](https://github.com/mhaibaraai/movk-core/tree/82acad4f15bc77c7d9adef7862d6ff1461e671f0) |
 | [movk-maplibre](skills/movk-maplibre/SKILL.md) | Movk MapLibre · 交互地图与图层 | [1.3.3](https://github.com/mhaibaraai/movk-maplibre/tree/513cb8bc73f935e5c6f310deb8f7460cbf5d1ff7) |
-| [movk-nuxt](skills/movk-nuxt/SKILL.md) | Movk Nuxt · 表单、数据表格与接口集成 | [2.0.0-beta.3](https://github.com/mhaibaraai/movk-nuxt/tree/07e891da60ab7e40c34aba4d6f9d4edbc7f95a2f) |
+| [movk-nuxt](skills/movk-nuxt/SKILL.md) | Movk Nuxt · 表单、数据表格与接口集成 | [2.0.0-beta.4](https://github.com/mhaibaraai/movk-nuxt/tree/bc93765129aa2d97aa9eff909f43813c0789c27d) |
 | [movk-nuxt-docs](skills/movk-nuxt-docs/SKILL.md) | Movk Nuxt Docs · 站点搭建与内容编写 | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/9bb664fde68df86fd1b69714568a149c6b0a45f7) |
 | [movk-review-docs](skills/movk-review-docs/SKILL.md) | Movk Nuxt Docs · 文档质量审查 | [3.0.9](https://github.com/mhaibaraai/movk-nuxt-docs/tree/9bb664fde68df86fd1b69714568a149c6b0a45f7) |
 | [movk-sigma](skills/movk-sigma/SKILL.md) | Movk Sigma · 知识图谱与布局 | [0.3.1](https://github.com/mhaibaraai/movk-sigmajs/tree/5f3c835c2e4191d6c475557197a801d50accb711) |
