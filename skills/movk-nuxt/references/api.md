@@ -50,7 +50,7 @@ async function saveProfile(profile: Profile) {
 }
 ```
 
-On newer Nuxt builds, the auto-imported `useApi()` returns the same client as `useNuxtApp().$api`. Use `useNuxtApp().$api` on beta.4.
+The auto-imported `useApi()` returns the same client as `useNuxtApp().$api`.
 
 With the default base URL `/api`, use paths such as `/profile`. To switch clients, use `{ endpoint: 'directory' }` on the fetch composable or `$api.use('directory')` for an imperative request. With `transform`, supply `useApiFetch<Raw, Result>()` and make `Raw` match the body the transform receives. Supply an explicit `key` only when sharing data across callers; otherwise Nuxt generates the key and Movk adds the endpoint, `businessCheck`, `unwrap`, and `toast` policy.
 
@@ -59,8 +59,6 @@ Pass `contract: { query, body }` (synchronous parsers such as Zod schemas) to `$
 Render pending and error states for page requests. For normalized API errors, inspect `error.status` along with `error.data?.kind` (`business`, `http`, `network`, `timeout`, or `aborted`), `error.data?.httpStatus`, `error.data?.businessCode`, `error.data?.code`, `error.data?.requestId` (from `X-Request-Id`), and `error.data?.response`. Remember that a business rejection over HTTP 200 may normalize `error.status` to `500`, and an explicit per-request `timeout` on `useApiFetch` delegates cancellation to Nuxt where `error.data?.kind` may be absent. Use `toast: false` when the request is handled inline. Configure shared notifications under `movk.api.toast`, and use `movk:api:unauthorized` when the application needs custom 401 handling.
 
 ## Configure a browser client in Vue + Vite
-
-The published v2.0.0-beta.4 Vue build requires an application HTTP client. Use the following setup only when the installed `@movk/nuxt/vite` options expose `api` and the generated declarations include the API auto-imports.
 
 Set `movk({ api: true })` in Vite. Pass browser configuration to the Vue plugin.
 
