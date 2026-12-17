@@ -3,7 +3,7 @@
 ## Set up the project
 
 - **Nuxt 4.** Install `@movk/nuxt`, `@nuxt/ui`, `zod`, and `tailwindcss`. Register `@movk/nuxt` in `modules` and the CSS entry in `css`. Configure the module under `movk`. [Nuxt installation](https://nuxt.mhaibaraai.me/docs/getting-started/installation)
-- **Vue + Vite.** Add `movk()` from `@movk/nuxt/vite` alongside the Vue plugin. In the Vue entry, import the stylesheet and register `@movk/nuxt/vue-plugin` with `app.use()`. The standard setup also installs and registers Vue Router. Include the generated `auto-imports.d.ts` and `components.d.ts` in the app's TypeScript config. On the published v2.0.0-beta.4 baseline, use the project's HTTP client. On builds whose Vite options include `api`, enable it with `movk({ api: true })` and install the Vue plugin with `app.use(movkPlugin, { api: config })`. [Vue / Vite installation](https://nuxt.mhaibaraai.me/docs/getting-started/vue)
+- **Vue + Vite.** Add `movk()` from `@movk/nuxt/vite` alongside the Vue plugin, or scaffold with `npx giget@latest gh:mhaibaraai/movk-nuxt-starter/vue my-app`. In the Vue entry, import the stylesheet and register `@movk/nuxt/vue-plugin` with `app.use()`. The standard setup also installs and registers Vue Router. Include the generated `auto-imports.d.ts` and `components.d.ts` in the app's TypeScript config. On `v2.0.0-beta.5`+, enable API integration with `movk({ api: true })` and install the Vue plugin with `app.use(movkPlugin, { api: config })`. [Vue / Vite installation](https://nuxt.mhaibaraai.me/docs/getting-started/vue)
 
 The current package requires Nuxt UI 4.13.0+ and Zod 4.3.6+. Use one Tailwind CSS entry in either mode. Movk's stylesheet already imports Nuxt UI.
 

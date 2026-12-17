@@ -30,7 +30,7 @@ Read the references matching the task. Combine them when a feature spans domains
 
 ## Choose the runtime first
 
-Read [setup and API lookup](references/setup.md) for registration, CSS, prefixes and verification. The published baseline is v2.0.0-beta.4. For Vue API integration or Nuxt `useApi()`, check whether the installed build includes those newer APIs before using them. Nuxt session authentication, SSR and the AI SDK transport require Nuxt.
+Read [setup and API lookup](references/setup.md) for registration, CSS, prefixes and verification. The published baseline is v2.0.0-beta.5, which includes Nuxt `useApi()` and optional Vue API integration (`movk({ api: true })`). Nuxt session authentication, SSR and the AI SDK transport require Nuxt.
 
 ## Connect a search form to a paged table
 
